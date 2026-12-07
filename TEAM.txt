@@ -1,24 +1,25 @@
 // File with team details and who did which part of the code
-SECTION:       S05
+SECTION:       S33,34
 
-ZIP_FILE:      CS213_A2_Part2_S05_ID1_ID2_ID3_ID4.zip
+ZIP_FILE:      A3_S33,34_Part1_Mahetab_20251103_20251385_20250671_20250135.zip
 
-ID1:           20250001
-NAME1:         Full Name
-FILES1:        Memory.h, Memory.cpp
+ID1:           20251103
+NAME1:         Jana Abd Elmaqsoud Abd ElRasheed
+FILES1:        Memory Tic-Tac-Toe game
 
-ID2:           20250002
-NAME2:         Full Name
-FILES2:        CPU.h, CPU.cpp
+ID2:           202511385
+NAME2:         Marwa Mohamed Abd elsamad
+FILES2:        Infinity Tic-Tac-Toe
 
-ID3:           20250003
-NAME3:         Full Name
-FILES3:        Machine.h, Machine.cpp
+ID3:           20250671
+NAME3:         Manna Ahmed  Abd Elmaqsoud
+FILES3:        Numerical Tic-Tac-Toe
 
-ID4:           20250004
-NAME4:         Full Name
-FILES4:        A2-S05-IDs.cpp
+ID4:           20250135
+NAME4:         Toqa Osama Hassan
+FILES4:        Menuand and pdf file
 
-GITHUB:        https://github.com/...
-VIDEO_DESIGN:  https://youtube.com/...
-VIDEO_GUI:     https://youtube.com/...   (leave blank if no GUI)
+GITHUB:        https://github.com/Jana-Abdo/OOP-Assignment-3
+
+VIDEO_DESIGN:  
+VIDEO_GUI:     
