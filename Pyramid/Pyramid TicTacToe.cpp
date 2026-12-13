@@ -94,11 +94,12 @@ bool PyramidTicTacToeBoard::is_winning_move(const bgf::Move<char>& move, const b
             }
          };
          void PyramidTicTacToeUI::display_board_matrix(const std::vector<std::vector<char>>& matrix) const {
+            
            std::cout<<" \n";
-           std::cout<<"        ";
+           std::cout << "          0   ";
            std::cout<<matrix[0][2];
            std::cout<<"\n";
-          std::cout<<"    ";
+           std::cout << "      1   ";
           for(int j=1;j<=3;++j) {
           std::cout<<matrix[1][j];
           if(j<3)
@@ -107,13 +108,14 @@ bool PyramidTicTacToeBoard::is_winning_move(const bgf::Move<char>& move, const b
           }
         }
         std::cout<<"\n";
-        std::cout<<"  ";
+       std::cout << "  2   ";
           for(int j=0;j<5;++j) {
             std::cout<<matrix[2][j];
             if(j<4)
             std::cout<<" | ";
           }
           std::cout<<"\n";
+           std::cout<<"      0   1   2   3   4\n";
         }
          
 
@@ -123,7 +125,7 @@ bool PyramidTicTacToeBoard::is_winning_move(const bgf::Move<char>& move, const b
     std::array<std::shared_ptr<bgf::Player<char>>, 2> PyramidTicTacToeUI::setup_players() {
         std::array<std::shared_ptr<bgf::Player<char>>, 2> players;
         for (int i = 0; i < 2; ++i) {
-            std::string label = (i == 0) ? "Player 1" : "Player 2";
+            std::string label = (i == 0) ? "Player x" : "Player o";
             std::string name = prompt_player_name(label);
             bgf::PlayerType type = prompt_player_type(label);
             char symbol = (i == 0) ? 'X' : 'O';
