@@ -8,11 +8,11 @@ TicTacToe4Board :: TicTacToe4Board() :bgf :: Board<char>(4,4,' ')
         for (int i = 0; i < 4; ++i) {
             for (int j = 0; j < 4; ++j) {
                 board[i][j] = ' ';
-                if(i==0 && j==1||i==0 && j==3||i==3 && j==0 && i==3 && j==2)
+                if(i==0 &&(j==1||j==3)||i==3 &&(j==0||j==2))
                 {
                     board[i][j] = 'X';
                 }
-                else if(i==0 && j==0||i==0 && j==2||i==3 && j==1&&i==3 && j==3)
+                else if(i==0 && (j==0||j==2)||i==3 && (j==1||j==3))
                 {
                     board[i][j] = 'O';
                 }
