@@ -22,6 +22,7 @@ bool PyramidTicTacToeBoard::update_board(const bgf::Move<char>& move) {
 }
 bool PyramidTicTacToeBoard::is_win(const bgf::Player<char>& player) const {
     char symbol = player.get_symbol();
+    
      if(board[0][2] == symbol && board[1][1] == symbol && board[2][0] == symbol) return true;
      if(board[0][2] == symbol && board[1][3] == symbol && board[2][4] == symbol) return true;
      if(board[0][2] == symbol && board[1][2] == symbol && board[2][2] == symbol) return true;
@@ -148,5 +149,14 @@ bool PyramidTicTacToeBoard::is_winning_move(const bgf::Move<char>& move, const b
         return bgf::Move<char>(x, y, player.get_symbol());
     }
 
+  void play_pyramid_tic_tac_toe() {
+  std::shared_ptr<PyramidTicTacToeBoard> board = std::make_shared<PyramidTicTacToeBoard>();
+  std::shared_ptr<PyramidTicTacToeUI> ui = std::make_shared
+<PyramidTicTacToeUI>();
+  std::array<std::shared_ptr<bgf::Player<char>>, 2> players
+    = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+  }
 
     
