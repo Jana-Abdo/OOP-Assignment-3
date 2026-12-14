@@ -67,6 +67,7 @@ public:
     std::optional<bgf::Move<char>>
     get_human_move(const bgf::Player<char>& player) override;
 };
+void play_infinite_tic_tac_toe();
 
 #endif
 
