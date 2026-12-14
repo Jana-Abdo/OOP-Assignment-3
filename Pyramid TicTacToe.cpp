@@ -151,10 +151,8 @@ bool PyramidTicTacToeBoard::is_winning_move(const bgf::Move<char>& move, const b
 
   void play_pyramid_tic_tac_toe() {
   std::shared_ptr<PyramidTicTacToeBoard> board = std::make_shared<PyramidTicTacToeBoard>();
-  std::shared_ptr<PyramidTicTacToeUI> ui = std::make_shared
-<PyramidTicTacToeUI>();
-  std::array<std::shared_ptr<bgf::Player<char>>, 2> players
-    = ui->setup_players();
+  std::shared_ptr<PyramidTicTacToeUI> ui = std::make_shared<PyramidTicTacToeUI>();
+  std::array<std::shared_ptr<bgf::Player<char>>, 2> players = ui->setup_players();
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
   }
