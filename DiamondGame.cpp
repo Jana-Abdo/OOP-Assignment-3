@@ -198,3 +198,10 @@ optional<Move<char>> DiamondConsoleUI::get_human_move(const Player<char>& player
     }
     return Move<char>(x, y, player.get_symbol());
 }
+void play_diamond() {
+    auto ui = make_shared<DiamondConsoleUI>();
+    auto board = make_shared<DiamondBoard>();
+    auto players = ui->setup_players();
+    GameEngine<char> game(board, players, ui);
+    game.run();
+}

@@ -1,5 +1,4 @@
-#ifndef INFINITEXO_H
-#define INFINITEXO_H
+#pragma once
 
 #include "BoardGame_Framework.h"
 
@@ -68,7 +67,9 @@ public:
     get_human_move(const bgf::Player<char>& player) override;
 };
 
-#endif
+void play_Infinitly();
+
+
 
 
 

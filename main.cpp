@@ -16,7 +16,7 @@ void Menu (){
     cout << " Choose one of the following games: (Write the number only) \n";
     cout << " 1-  Memory \n";
     cout << " 2-  Numerical \n";
-    cout << " 3-  Infinity \n";
+    cout << " 3-  Infinitly \n";
     cout << " 4-  Four in a row (connect four) \n";
     cout << " 5-  SUS \n";
     cout << " 6-  Diamond \n";
@@ -48,7 +48,7 @@ void Playing_Loop(){
             play_numerical();
         }
         else if (input == 3){
-            play_InfinitlyBoard();
+            play_Infinitly();
         }
         else if (input == 4){
             play_Four_in_a_row();
@@ -57,10 +57,10 @@ void Playing_Loop(){
             play_SUS();
         }
         else if (input == 6){
-            play_DiamondGame();
+            play_diamond();
         }
         else if (input == 7){
-            play_MisereGame();
+            play_Misere();
         }
         else if (input == 8){
             play_fivebyfive();
@@ -69,10 +69,10 @@ void Playing_Loop(){
             play_word();
         }
         else if (input == 10){
-            play_Tic-Tac-Toe4();
+            play_Tic_Tac_Toe4();
         }
         else if (input == 11){
-            play_Pyramid Tic-Tac-Toe();
+            play_pyramid_Tic_Tac_Toe();
         }
     }
 }

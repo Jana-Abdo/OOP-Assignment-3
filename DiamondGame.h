@@ -36,3 +36,4 @@ public:
     array<shared_ptr<Player<char>>, 2> setup_players() override;
     optional<Move<char>> get_human_move(const Player<char>& player) override;
 };
+void play_diamond();

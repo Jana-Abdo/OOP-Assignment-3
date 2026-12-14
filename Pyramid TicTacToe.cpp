@@ -1,4 +1,8 @@
 #include"Pyramid Tic-Tac-Toe.h"
+
+using namespace std;
+using namespace bgf;
+
 PyramidTicTacToeBoard::PyramidTicTacToeBoard() : Board(3, 5, ' ') {
     // Initialize the board with spaces
     for (int i = 0; i < rows; ++i) {
@@ -149,4 +153,12 @@ bool PyramidTicTacToeBoard::is_winning_move(const bgf::Move<char>& move, const b
     }
 
 
-    
+void play_pyramid_Tic_Tac_Toe(){
+    auto ui = make_shared<PyramidTicTacToeUI>();
+    auto board = make_shared<PyramidTicTacToeBoard>();
+    auto players = ui->setup_players();
+    GameEngine<char> game(board , players , ui);
+    game.run();
+
+    ui->display_board_matrix(board->get_board_matrix());
+}    

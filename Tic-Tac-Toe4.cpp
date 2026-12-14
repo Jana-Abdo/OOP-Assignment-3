@@ -1,5 +1,7 @@
 #include"Tic-Tac-Toe4.h"
 
+using namespace std;
+using namespace bgf;
 
 TicTacToe4Board :: TicTacToe4Board() :bgf :: Board<char>(4,4,' ')
 {
@@ -206,3 +208,13 @@ const TicTacToe4Board* board_ptr = dynamic_cast<const TicTacToe4Board*>(player.g
     
   
 }
+
+void play_Tic_Tac_Toe4(){
+    auto ui = make_shared<TicTacToe4UI>();
+    auto board = make_shared<TicTacToe4Board>();
+    auto players = ui->setup_players();
+    GameEngine<char> game(board , players , ui);
+    game.run();
+
+    ui->display_board_matrix(board->get_board_matrix());
+}  

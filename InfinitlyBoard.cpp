@@ -1,6 +1,7 @@
 #include"InfinitlyBoard.h"
 
-
+using namespace std;
+using namespace bgf;
 
   
      InfinitlyBoard::InfinitlyBoard(): bgf::Board<char>(3, 3, ' ') {
@@ -182,6 +183,14 @@
         return bgf::Move<char>(x, y, player.get_symbol());
      }
 
-  
+void play_Infinitly(){
+    auto ui = make_shared<InfinitlyUI>();
+    auto board = make_shared<InfinitlyBoard>();
+    auto players = ui->setup_players();
+    GameEngine<char> game(board , players , ui);
+    game.run();
+
+    ui->display_board_matrix(board->get_board_matrix());
+}
 
  
