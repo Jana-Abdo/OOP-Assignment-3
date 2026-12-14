@@ -206,7 +206,7 @@ const TicTacToe4Board* board_ptr = dynamic_cast<const TicTacToe4Board*>(player.g
     
   
 }
-   void play_pyramid_tic_tac_toe() {
+   void play_tic_tac_toe() {
   std::shared_ptr<TicTacToeBoard> board = std::make_shared<TicTacToeBoard>();
   std::shared_ptr<TicTacToeUI> ui = std::make_shared
 <TicTacToeUI>();
