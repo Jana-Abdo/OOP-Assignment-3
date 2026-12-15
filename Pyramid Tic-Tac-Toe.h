@@ -12,6 +12,7 @@ public:
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
     std::vector<std::vector<char>> get_display_matrix() const override;
     bool is_winning_move(const bgf::Move<char>& move, const bgf::Player<char>& player) const;
+    bool is_opponent_winning_move(const bgf::Move<char>& move, char opponent_symbol) const;
 };
 
 
@@ -32,6 +33,4 @@ public:
     std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;
     std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override;
 };
-
-
-void play_pyramid_Tic_Tac_Toe();
+ void play_pyramid_tic_tac_toe();
