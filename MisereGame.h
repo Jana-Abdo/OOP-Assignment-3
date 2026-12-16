@@ -1,5 +1,5 @@
 #pragma once
-#include "BoardGame_Framework.h"   
+#include "BoardGame_Framework.h"
 #include <string>
 
 using namespace std;
@@ -35,3 +35,4 @@ public:
     array<shared_ptr<Player<char>>, 2> setup_players() override;
     optional<Move<char>> get_human_move(const Player<char>& player) override;
 };
+void play_Misere();

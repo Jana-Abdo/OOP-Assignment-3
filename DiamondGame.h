@@ -1,5 +1,5 @@
 #pragma once
-#include "BoardGame_Framework.h"  
+#include "BoardGame_Framework.h"
 #include <map>
 #include <string>
 
@@ -23,7 +23,7 @@ public:
 };
 class DiamondMinimaxPlayer : public Player<char> {
 private:
-    map<string, int> memo;   
+    map<string, int> memo;
     char opponent_symbol() const;
     int minimax(Board<char>& b, bool maximizing);
 public:
@@ -36,3 +36,4 @@ public:
     array<shared_ptr<Player<char>>, 2> setup_players() override;
     optional<Move<char>> get_human_move(const Player<char>& player) override;
 };
+void play_diamond();

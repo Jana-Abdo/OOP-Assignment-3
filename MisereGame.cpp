@@ -148,3 +148,10 @@ optional<Move<char>> MisereConsoleUI::get_human_move(const Player<char>& player)
     }
 return Move<char>(x, y, player.get_symbol());
 }
+void play_Misere() {
+    auto ui = make_shared<MisereConsoleUI>();
+    auto board = make_shared<MisereBoard>();
+    auto players = ui->setup_players();
+    GameEngine<char> game(board, players, ui);
+    game.run();
+}

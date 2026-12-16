@@ -12,7 +12,7 @@ NumericalBoard::NumericalBoard() : Board<int>(3, 3, 0)
 
 }
 
-bool NumericalBoard::update_board(const Move<int>& move) 
+bool NumericalBoard::update_board(const Move<int>& move)
 {
     int x = move.get_x();
 
@@ -36,16 +36,16 @@ bool NumericalBoard::update_board(const Move<int>& move)
         return false;
      }
 
-    if (n_moves % 2 == 1 && num % 2 != 0) 
+    if (n_moves % 2 == 1 && num % 2 != 0)
     {
         return false;
     }
 
     for (int i = 0; i < 3; i++)
      {
-        for (int j = 0; j < 3; j++) 
+        for (int j = 0; j < 3; j++)
         {
-            if (board[i][j] == num) 
+            if (board[i][j] == num)
             {
                 return false;
             }
@@ -64,9 +64,9 @@ bool NumericalBoard::is_win(const Player<int>& player) const
     for (int i = 0; i < 3; i++)
      {
 
-        if (board[i][0] != 0 && board[i][1] != 0 && board[i][2] != 0) 
+        if (board[i][0] != 0 && board[i][1] != 0 && board[i][2] != 0)
         {
-            if (board[i][0] + board[i][1] + board[i][2] == 15) 
+            if (board[i][0] + board[i][1] + board[i][2] == 15)
             {
                 return true;
             }
@@ -74,7 +74,7 @@ bool NumericalBoard::is_win(const Player<int>& player) const
 
         if (board[0][i] != 0 && board[1][i] != 0 && board[2][i] != 0)
          {
-            if (board[0][i] + board[1][i] + board[2][i] == 15) 
+            if (board[0][i] + board[1][i] + board[2][i] == 15)
             {
                 return true;
             }
@@ -82,17 +82,17 @@ bool NumericalBoard::is_win(const Player<int>& player) const
      }
 
     if (board[0][0] != 0 && board[1][1] != 0 && board[2][2] != 0)
-    
+
     {
         if (board[0][0] + board[1][1] + board[2][2] == 15)
-        
+
         {
             return true;
         }
     }
 
-    if (board[0][2] != 0 && board[1][1] != 0 && board[2][0] != 0) 
-    
+    if (board[0][2] != 0 && board[1][1] != 0 && board[2][0] != 0)
+
     {
         if (board[0][2] + board[1][1] + board[2][0] == 15)
 
@@ -115,7 +115,7 @@ vector<Move<int>> NumericalBoard::get_valid_moves(int symbol) const
 
     vector<Move<int>> moves;
 
-    for (int i = 0; i < 3; i++) 
+    for (int i = 0; i < 3; i++)
 
     {
         for (int j = 0; j < 3; j++)
@@ -163,7 +163,7 @@ vector<Move<int>> NumericalBoard::get_valid_moves(int symbol) const
                             for (int y = 0; y < 3; y++)
 
                              {
-                                if (board[x][y] == num) 
+                                if (board[x][y] == num)
                                 {
                                     used = true;
                                 }
@@ -210,11 +210,11 @@ array<shared_ptr<Player<int>>, 2> NumericalConsoleUI::setup_players()
         cout << "1. Human\n";
         cout << "2. Random Computer\n";
 
-        while (!(cin >> choice) || choice < 1 || choice > 2) 
+        while (!(cin >> choice) || choice < 1 || choice > 2)
         {
             cout << "Invalid choice. Enter 1 or 2: ";
 
-        
+
             cin.clear();
 
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
