@@ -1,0 +1,25 @@
+// File with team details and who did which part of the code
+SECTION:       S33,34
+
+ZIP_FILE:      A3_S33,34_Part1_Mahetab_20251103_20251385_20250671_20250135.zip
+
+ID1:           20251103
+NAME1:         Jana Abd Elmaqsoud Abd ElRasheed
+FILES1:        Memory Tic-Tac-Toe game
+
+ID2:           202511385
+NAME2:         Marwa Mohamed Abd elsamad
+FILES2:        Infinity Tic-Tac-Toe
+
+ID3:           20250671
+NAME3:         Manna Ahmed  Abd Elmaqsoud
+FILES3:        Numerical Tic-Tac-Toe
+
+ID4:           20250135
+NAME4:         Toqa Osama Hassan
+FILES4:        Menuand and pdf file
+
+GITHUB:        https://github.com/Jana-Abdo/OOP-Assignment-3
+
+VIDEO_DESIGN:  
+VIDEO_GUI:     
