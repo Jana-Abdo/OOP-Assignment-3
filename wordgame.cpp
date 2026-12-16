@@ -17,7 +17,7 @@ void load_dictionary()
 
     ifstream file("dic.txt");
 
-    if (!file.is_open()) 
+    if (!file.is_open())
     {
         cout << "Error: dic.txt was not found!\n";
         return;
@@ -25,7 +25,7 @@ void load_dictionary()
 
     string word;
 
-    while (file >> word) 
+    while (file >> word)
     {
         transform(word.begin(), word.end(), word.begin(),
             [](unsigned char c)
@@ -48,23 +48,23 @@ void load_dictionary()
 
 bool check_word(const vector<vector<char>>& board)
  {
-    for (int i = 0; i < 3; i++) 
+    for (int i = 0; i < 3; i++)
     {
         string word = "";
 
-        for (int j = 0; j < 3; j++) 
+        for (int j = 0; j < 3; j++)
         {
             word += board[i][j];
         }
         if (dictionary.count(word))
             return true;
     }
-    
+
     for (int j = 0; j < 3; j++)
      {
         string word = "";
 
-        for (int i = 0; i < 3; i++) 
+        for (int i = 0; i < 3; i++)
         {
             word += board[i][j];
         }
@@ -76,7 +76,7 @@ bool check_word(const vector<vector<char>>& board)
     string word1 = "";
     string word2 = "";
 
-    for (int i = 0; i < 3; i++) 
+    for (int i = 0; i < 3; i++)
     {
         word1 += board[i][i];
         word2 += board[i][2 - i];
@@ -96,7 +96,7 @@ wordboard::wordboard()
      {
     load_dictionary();
    }
-bool wordboard::update_board(const Move<char>& move) 
+bool wordboard::update_board(const Move<char>& move)
 {
 
     int x = move.get_x();
@@ -122,7 +122,7 @@ bool wordboard::update_board(const Move<char>& move)
     n_moves++;
     return true;
 }
-bool wordboard::is_win(const Player<char>& player) const 
+bool wordboard::is_win(const Player<char>& player) const
 {
     if (player.get_symbol() != last_player_symbol)
         return false;
@@ -133,7 +133,7 @@ bool wordboard::is_draw(const Player<char>& player) const
  {
     return n_moves == 9 && !check_word(board);
 }
-vector<Move<char>> wordboard::get_valid_moves(char symbol) const 
+vector<Move<char>> wordboard::get_valid_moves(char symbol) const
 {
     vector<Move<char>> moves;
 
@@ -160,7 +160,7 @@ vector<Move<char>> wordboard::get_valid_moves(char symbol) const
 
 wordsmartai::wordsmartai(string name, char symbol)
 
-    : Player<char>(name, symbol, PlayerType::AI) 
+    : Player<char>(name, symbol, PlayerType::AI)
     {
 
     }
@@ -178,7 +178,7 @@ optional<Move<char>> wordsmartai::choose_move()
     for (int i = 0; i < 3; i++)
      {
 
-        for (int j = 0; j < 3; j++) 
+        for (int j = 0; j < 3; j++)
         {
 
             if (current_board[i][j] == ' ')

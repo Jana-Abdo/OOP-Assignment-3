@@ -13,7 +13,7 @@ bool fivebyfiveBoard::update_board(const bgf::Move<char>& move)
     int y = move.get_y();
     char sym = move.get_symbol();
 
-    if (!in_bounds(x, y) || board[x][y] != BLANK) 
+    if (!in_bounds(x, y) || board[x][y] != BLANK)
     {
         return false;
     }
@@ -23,13 +23,13 @@ bool fivebyfiveBoard::update_board(const bgf::Move<char>& move)
     return true;
 }
 
-bool fivebyfiveBoard::undo_move(const bgf::Move<char>& move) 
+bool fivebyfiveBoard::undo_move(const bgf::Move<char>& move)
 {
 
     int x = move.get_x();
     int y = move.get_y();
 
-    if (!in_bounds(x, y) || board[x][y] == BLANK) 
+    if (!in_bounds(x, y) || board[x][y] == BLANK)
     {
         return false;
     }
@@ -44,12 +44,12 @@ bool fivebyfiveBoard::undo_move(const bgf::Move<char>& move)
 int fivebyfiveBoard::count_sequences(char symbol) const
  {
     int count = 0;
-    
+
     for (int i = 0; i < 5; i++)
      {
-        for (int j = 0; j < 3; j++) 
+        for (int j = 0; j < 3; j++)
         {
-            if (board[i][j] == symbol && board[i][j + 1] == symbol && board[i][j + 2] == symbol) 
+            if (board[i][j] == symbol && board[i][j + 1] == symbol && board[i][j + 2] == symbol)
            {
 
                 count++;
@@ -58,11 +58,11 @@ int fivebyfiveBoard::count_sequences(char symbol) const
     }
 
 
-    for (int i = 0; i < 3; i++) 
+    for (int i = 0; i < 3; i++)
     {
-        for (int j = 0; j < 5; j++) 
+        for (int j = 0; j < 5; j++)
         {
-            if (board[i][j] == symbol && board[i + 1][j] == symbol && board[i + 2][j] == symbol) 
+            if (board[i][j] == symbol && board[i + 1][j] == symbol && board[i + 2][j] == symbol)
             {
 
                 count++;
@@ -72,7 +72,7 @@ int fivebyfiveBoard::count_sequences(char symbol) const
 
     for (int i = 0; i < 3; i++)
      {
-        for (int j = 0; j < 3; j++) 
+        for (int j = 0; j < 3; j++)
         {
             if (board[i][j] == symbol && board[i + 1][j + 1] == symbol && board[i + 2][j + 2] == symbol)
                  {
@@ -82,11 +82,11 @@ int fivebyfiveBoard::count_sequences(char symbol) const
         }
     }
 
-    for (int i = 0; i < 3; i++) 
+    for (int i = 0; i < 3; i++)
     {
         for (int j = 2; j < 5; j++)
          {
-            if (board[i][j] == symbol && board[i + 1][j - 1] == symbol && board[i + 2][j - 2] == symbol) 
+            if (board[i][j] == symbol && board[i + 1][j - 1] == symbol && board[i + 2][j - 2] == symbol)
                 {
 
                 count++;
@@ -100,7 +100,7 @@ int fivebyfiveBoard::count_sequences(char symbol) const
 bool fivebyfiveBoard::is_win(const bgf::Player<char>& player) const
 
 {
-    if (n_moves != 24) 
+    if (n_moves != 24)
     {
         return false;
     }
@@ -112,7 +112,7 @@ bool fivebyfiveBoard::is_win(const bgf::Player<char>& player) const
     return count_sequences(s) > count_sequences(opponent);
 }
 
-bool fivebyfiveBoard::is_lose(const bgf::Player<char>& player) const 
+bool fivebyfiveBoard::is_lose(const bgf::Player<char>& player) const
 {
     if (n_moves != 24)
      {
@@ -129,7 +129,7 @@ bool fivebyfiveBoard::is_lose(const bgf::Player<char>& player) const
 bool fivebyfiveBoard::is_draw(const bgf::Player<char>& player) const
  {
 
-    if (n_moves != 24) 
+    if (n_moves != 24)
     {
         return false;
     }
@@ -149,10 +149,10 @@ std::vector<bgf::Move<char>> fivebyfiveBoard::get_valid_moves( char symbol) cons
     for (int i = 0; i < 5; i++)
      {
 
-        for (int j = 0; j < 5; j++) 
+        for (int j = 0; j < 5; j++)
         {
 
-            if (board[i][j] == BLANK) 
+            if (board[i][j] == BLANK)
             {
 
                 moves.emplace_back(i, j, symbol);
@@ -182,7 +182,7 @@ int SmartAI::evaluate_board( const bgf::Board<char>& sim_board) const
     char opponent = opponent_symbol();
 
     auto evaluate_sequence = [&]( int x1, int y1,  int x2, int y2, int x3, int y3)
-     
+
     {
         int ai_count = 0;
         int opponent_count = 0;
@@ -234,15 +234,15 @@ int SmartAI::evaluate_board( const bgf::Board<char>& sim_board) const
 
     for (int i = 0; i < 5; i++)
      {
-        for (int j = 0; j < 3; j++) 
+        for (int j = 0; j < 3; j++)
         {
             evaluate_sequence(i, j, i, j + 1,i, j + 2);
         }
     }
 
 
-    
-    for (int i = 0; i < 3; i++) 
+
+    for (int i = 0; i < 3; i++)
     {
         for (int j = 0; j < 5; j++)
          {
@@ -251,20 +251,20 @@ int SmartAI::evaluate_board( const bgf::Board<char>& sim_board) const
         }
     }
 
-    for (int i = 0; i < 3; i++) 
+    for (int i = 0; i < 3; i++)
     {
 
-        for (int j = 0; j < 3; j++) 
+        for (int j = 0; j < 3; j++)
         {
 
             evaluate_sequence(  i, j, i + 1, j + 1,i + 2, j + 2 );
         }
     }
 
-    for (int i = 0; i < 3; i++) 
+    for (int i = 0; i < 3; i++)
     {
 
-        for (int j = 2; j < 5; j++) 
+        for (int j = 2; j < 5; j++)
         {
 
             evaluate_sequence( i, j,  i + 1, j - 1, i + 2, j - 2 );
@@ -278,12 +278,12 @@ int SmartAI::minimax( bgf::Board<char>& sim_board, int depth, bool is_maximizing
  {
     char opponent = opponent_symbol();
 
-    if (sim_board.get_n_moves() == 24 || depth == 0) 
+    if (sim_board.get_n_moves() == 24 || depth == 0)
     {
         return evaluate_board(sim_board);
     }
 
-    if (is_maximizing) 
+    if (is_maximizing)
     {
         int best_score = std::numeric_limits<int>::min();
 
@@ -330,7 +330,7 @@ int SmartAI::minimax( bgf::Board<char>& sim_board, int depth, bool is_maximizing
 
             beta = std::min(beta, best_score);
 
-            if (beta <= alpha) 
+            if (beta <= alpha)
             {
                 break;
             }
@@ -351,7 +351,7 @@ std::optional<bgf::Move<char>> SmartAI::choose_move()
 
     std::unique_ptr<bgf::Board<char>> sim_board = board->clone();
 
-    if (!sim_board) 
+    if (!sim_board)
     {
         return std::nullopt;
     }
@@ -369,7 +369,7 @@ std::optional<bgf::Move<char>> SmartAI::choose_move()
 
     int depth = std::min(3, 25 - board->get_n_moves());
 
-    for (const auto& move : candidates) 
+    for (const auto& move : candidates)
     {
 
         sim_board->update_board(move);
@@ -397,20 +397,20 @@ std::optional<bgf::Move<char>> SmartAI::choose_move()
 }
 
 fivebyfiveConsoleUI::fivebyfiveConsoleUI()
-    : bgf::ConsoleUI<char>(3) 
+    : bgf::ConsoleUI<char>(3)
     {
 }
 
 std::array<std::shared_ptr<bgf::Player<char>>, 2>
 fivebyfiveConsoleUI::setup_players()
  {
-    auto create_player = [this]( const std::string& label,  char symbol) -> std::shared_ptr<bgf::Player<char>> 
+    auto create_player = [this]( const std::string& label,  char symbol) -> std::shared_ptr<bgf::Player<char>>
     {
         std::string name = prompt_player_name(label);
 
         bgf::PlayerType type = prompt_player_type(label);
 
-        switch (type) 
+        switch (type)
         {
 
         case bgf::PlayerType::RANDOM:
@@ -437,7 +437,7 @@ fivebyfiveConsoleUI::setup_players()
 }
 
 std::optional<bgf::Move<char>>
-fivebyfiveConsoleUI::get_human_move( const bgf::Player<char>& player) 
+fivebyfiveConsoleUI::get_human_move( const bgf::Player<char>& player)
 {
     int x, y;
     std::cout << "\n"

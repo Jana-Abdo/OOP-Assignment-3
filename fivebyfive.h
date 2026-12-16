@@ -30,7 +30,7 @@ public:
     int count_sequences(char symbol) const;
 };
 
-class SmartAI : public bgf::Player<char> 
+class SmartAI : public bgf::Player<char>
 {
 private:
     char opponent_symbol() const;
@@ -41,7 +41,7 @@ public:
     SmartAI(std::string name, char symbol);
     std::optional<bgf::Move<char>> choose_move() override;
 };
-class fivebyfiveConsoleUI : public bgf::ConsoleUI<char> 
+class fivebyfiveConsoleUI : public bgf::ConsoleUI<char>
 {
 public:
     fivebyfiveConsoleUI();
